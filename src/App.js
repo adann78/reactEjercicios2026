@@ -4,12 +4,16 @@ import { useEffect } from 'react';
 import { useState } from 'react';
 import CoordenadaFlecha from './CoordenadaFlecha';
 function App() {
-  const [texto, setTexto] = useState('');
+  const [texto2, setTexto2] = useState('');
   const [datos,setDatos] = useState({
     nombre:'',
     edad:'',
     estudios:false
   });
+
+  const [numero, setNumero] = useState('');
+  const [texto,setTexto] = useState('');
+
   function cambiarNombre(e){
     setDatos((valores)=>({...valores,nombre:e.target.value}));
   }
@@ -31,6 +35,22 @@ function App() {
   const [visible, setVisible] = useState(true);
   function ocultar(){
     setVisible(false);
+  }
+  function cambiarNumero(event){
+    const entrada=event.target.value;
+    console.log(entrada.length);
+    let cant=0
+    for(let i=0;i<entrada.length;i++){
+      if(entrada[i]>='0' && entrada[i]<='1'){
+        cant++;
+      }
+      if(cant==entrada.length){
+        setNumero(entrada);
+      }
+      }
+  }
+  function cambiarTexto(event){
+    setTexto(event.target.value);
   }
   return (
     <div>
@@ -62,6 +82,16 @@ function App() {
       <p>Nombre: {datos.nombre}</p>
       <p>Edad: {datos.edad}</p>
       <p>Estudios: {datos.estudios ? 'Sí' : 'No'}</p>
+      <p>Ingrese un número binario: {numero}</p>
+      <input type="text" value={numero} onChange={cambiarNumero} />
+      <p>
+        <textarea value={texto} onChange={cambiarTexto} cols="100" rows="5" placeholder="Escribe algo..." />
+      </p>
+      <p>
+        <textarea value={texto}  cols="100" rows="5"  />
+
+      </p>
+      <p>Cantidad de caracteres: {texto.length}</p>
     </div>
   );
 }
